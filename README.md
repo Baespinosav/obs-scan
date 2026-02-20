@@ -45,3 +45,4 @@ npx cap open ios     # o: npx cap open android
 ## Licencia
 
 ISC
+# obs-scan
