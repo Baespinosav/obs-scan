@@ -326,35 +326,59 @@ function stopReading() {
 
 /* ==============================
    PARSEAR RESPUESTAS OBD
+   El ELM327 puede devolver con espacios (41 0C 1A F8) o sin (410C1AF8).
+   Extraemos solo hex y buscamos el PID para sacar los bytes de datos.
 ============================== */
 
-function parseOBD(data) {
-    data = data.replace(/\r|\n/g, " ").trim();
+function onlyHex(str) {
+    if (typeof str !== "string") return "";
+    return str.replace(/[^0-9A-Fa-f]/g, "").toUpperCase();
+}
 
-    if (data.includes("410C")) {
-        const bytes = data.split(" ").filter(Boolean);
-        if (bytes.length >= 4) {
-            const A = parseInt(bytes[2], 16);
-            const B = parseInt(bytes[3], 16);
-            const rpm = (A * 256 + B) / 4;
-            const el = document.getElementById("rpmValue");
+/** Busca el PID (ej. "410C") y devuelve los N bytes siguientes (cada byte = 2 hex chars). */
+function getDataBytes(hexStr, pid, numBytes) {
+    var idx = hexStr.indexOf(pid);
+    if (idx < 0) return null;
+    var start = idx + pid.length;
+    var needed = numBytes * 2;
+    if (start + needed > hexStr.length) return null;
+    var bytes = [];
+    for (var i = 0; i < numBytes; i++) {
+        var b = parseInt(hexStr.substr(start + i * 2, 2), 16);
+        if (isNaN(b)) return null;
+        bytes.push(b);
+    }
+    return bytes;
+}
+
+function parseOBD(data) {
+    var hex = onlyHex(data);
+
+    /* RPM: PID 0x0C, 2 bytes A,B → rpm = (A*256+B)/4 */
+    var rpmBytes = getDataBytes(hex, "410C", 2);
+    if (rpmBytes && rpmBytes.length === 2) {
+        var rpm = (rpmBytes[0] * 256 + rpmBytes[1]) / 4;
+        if (isFinite(rpm) && rpm >= 0 && rpm <= 20000) {
+            var el = document.getElementById("rpmValue");
             if (el) el.textContent = Math.round(rpm);
         }
     }
 
-    if (data.includes("4105")) {
-        const bytes = data.split(" ").filter(Boolean);
-        if (bytes.length >= 3) {
-            const A = parseInt(bytes[2], 16);
-            updateTemp("coolantTemp", A - 40);
+    /* Coolant temp: PID 0x05, 1 byte → temp = byte - 40 */
+    var coolBytes = getDataBytes(hex, "4105", 1);
+    if (coolBytes && coolBytes.length === 1) {
+        var temp = coolBytes[0] - 40;
+        if (isFinite(temp) && temp >= -40 && temp <= 215) {
+            updateTemp("coolantTemp", temp);
         }
     }
 
-    if (data.includes("415C")) {
-        const bytes = data.split(" ").filter(Boolean);
-        if (bytes.length >= 3) {
-            const A = parseInt(bytes[2], 16);
-            updateTemp("oilTemp", A - 40);
+    /* Oil temp: PID 0x5C, 1 byte → temp = byte - 40 */
+    var oilBytes = getDataBytes(hex, "415C", 1);
+    if (oilBytes && oilBytes.length === 1) {
+        var temp = oilBytes[0] - 40;
+        if (isFinite(temp) && temp >= -40 && temp <= 215) {
+            updateTemp("oilTemp", temp);
         }
     }
 }
@@ -364,10 +388,11 @@ function parseOBD(data) {
 ============================== */
 
 function updateTemp(id, temp) {
-    const el = document.getElementById(id);
+    var el = document.getElementById(id);
     if (!el) return;
-    const box = el.parentElement;
-    el.textContent = temp + " °C";
+    if (!isFinite(temp) || temp < -40 || temp > 215) return;
+    var box = el.parentElement;
+    el.textContent = Math.round(temp) + " °C";
 
     el.style.color = "#00ff00";
     if (box) box.style.boxShadow = "0 0 25px #00ff00";
