@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Dashboard OBD para escáner ELM327 por WiFi">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OBD Racing">
+<title>OBD Racing Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+
+<body>
+
+<h1>OBD RACING</h1>
+
+<section id="connectionSection" class="connection-section">
+  <p class="connection-hint">Conecta el celular al <strong>WiFi del escáner OBD</strong> (ELM327) y luego pulsa <strong>Buscar y conectar</strong>.</p>
+  <div class="connection-actions">
+    <button type="button" id="searchBtn">Buscar y conectar</button>
+    <button type="button" id="disconnectBtn" style="display:none">Desconectar</button>
+  </div>
+  <p class="manual-toggle-wrap">
+    <button type="button" id="toggleManualBtn" class="link-btn">Usar IP manual</button>
+  </p>
+  <div id="manualConfigBlock" class="connection-config manual-config" style="display:none">
+    <label>IP del escáner <input type="text" id="obdIp" value="192.168.0.10" placeholder="192.168.0.10"></label>
+    <label>Puerto <input type="text" id="obdPort" value="35000" placeholder="35000"></label>
+    <button type="button" id="connectBtn">Conectar con IP manual</button>
+  </div>
+  <div id="status" class="status status-disconnected">Desconectado</div>
+</section>
+
+<div class="dashboard">
+
+<div class="gauge">
+<div id="rpmValue">0</div>
+<div class="label">RPM</div>
+</div>
+
+<div class="tempBox">
+<div id="coolantTemp">-- °C</div>
+<div class="label">COOLANT</div>
+</div>
+
+<div class="tempBox">
+<div id="oilTemp">-- °C</div>
+<div class="label">OIL TEMP</div>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function (err) {
+        console.warn("SW register:", err);
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

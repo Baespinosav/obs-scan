@@ -1,0 +1,173 @@
+body{
+    background:#050505;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+    text-align:center;
+    margin:0;
+    }
+    
+    h1{
+    color:#00ffd5;
+    text-shadow:0 0 15px #00ffd5;
+    margin-top:20px;
+    }
+    
+    .dashboard{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+    flex-wrap:wrap;
+    }
+    
+    /* RPM GAUGE */
+    
+    .gauge{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:10px solid #111;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    
+    box-shadow:
+    0 0 30px cyan,
+    inset 0 0 40px black;
+    }
+    
+    #rpmValue{
+    font-size:45px;
+    color:#00ffd5;
+    text-shadow:0 0 20px cyan;
+    }
+    
+    /* TEMP BOX */
+    
+    .tempBox{
+    width:180px;
+    height:180px;
+    border-radius:15px;
+    background:#0a0a0a;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 25px #00ff00;
+    transition:.3s;
+    }
+    
+    .label{
+    margin-top:10px;
+    font-size:14px;
+    opacity:.7;
+    }
+    
+    #coolantTemp,
+    #oilTemp{
+    font-size:35px;
+    font-weight:bold;
+    }
+    
+    /* ===== SECCIÓN CONEXIÓN ===== */
+    .connection-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,.4);
+    border-radius: 12px;
+    border: 1px solid rgba(0,255,213,.2);
+    }
+    .connection-section.is-connected {
+    border-color: rgba(0,255,0,.4);
+    box-shadow: 0 0 20px rgba(0,255,0,.15);
+    }
+    .connection-hint {
+    margin: 0 0 16px;
+    font-size: 14px;
+    opacity: .9;
+    }
+    .connection-hint strong { color: #00ffd5; }
+    .connection-config {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    justify-content: center;
+    }
+    .connection-config label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    }
+    .link-btn {
+    background: none;
+    border: none;
+    color: #00ffd5;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 0;
+    padding: 4px 0;
+    }
+.manual-toggle-wrap { margin: 12px 0 0; }
+.connection-config.manual-config { margin-top: 12px; }
+.connection-config input {
+    width: 140px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    }
+    .connection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    }
+    .connection-actions button {
+    margin-top: 0;
+    }
+    #disconnectBtn {
+    background: transparent;
+    color: #ff6b6b;
+    border: 2px solid #ff6b6b;
+    padding: 13px 28px;
+    }
+    #disconnectBtn:active { opacity: .9; }
+    #connectBtn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    }
+    /* Estados del texto de estado */
+    .status {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color .2s, opacity .2s;
+    }
+    .status-disconnected { color: rgba(255,255,255,.6); }
+    .status-connecting  { color: #ffaa00; }
+    .status-connected   { color: #00ff00; }
+    .status-failed      { color: #ff6b6b; }
+    
+    button{
+    margin-top:40px;
+    padding:15px 40px;
+    font-size:18px;
+    background:#00ffd5;
+    border:none;
+    border-radius:10px;
+    color:black;
+    font-weight:bold;
+    cursor: pointer;
+    }
+    
+    #status{
+    margin-top:20px;
+    opacity:.8;
+    }

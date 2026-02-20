@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env and logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# IDE (root level)
+.idea/
+
+# Optional: uncomment if you don't want to track editor config
+# .vscode/
+# .cursor/
